@@ -32,15 +32,23 @@ import javafx.util.Duration;
  */
 public class LobbyController implements Initializable {
 
-    @FXML private StackPane root;
-    @FXML private ImageView bg;
-    @FXML private Button btnRefresh;
-    @FXML private Button btnChallenge;
-    @FXML private Button btnLeaderboard;
-    @FXML private Button btnLogout;
+    @FXML
+    private StackPane root;
+    @FXML
+    private ImageView bg;
+    @FXML
+    private Button btnRefresh;
+    @FXML
+    private Button btnChallenge;
+    @FXML
+    private Button btnLeaderboard;
+    @FXML
+    private Button btnLogout;
 
-    @FXML private ListView<String> lstOnline;
-    @FXML private Label lblUser;
+    @FXML
+    private ListView<String> lstOnline;
+    @FXML
+    private Label lblUser;
 
     private Timeline poller;
 
@@ -49,43 +57,43 @@ public class LobbyController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-        
+
         // TODO
         bg.setPreserveRatio(true);
         bg.setSmooth(true);
         // Ảnh luôn “vừa” với khung, không bị cắt
         bg.fitWidthProperty().bind(root.widthProperty());
         bg.fitHeightProperty().bind(root.heightProperty());
-        
-         // Refresh online list
+
+        // Refresh online list
         btnRefresh.setOnAction(e -> App.get().send("GET_ONLINE"));
         // Leaderboard
         btnLeaderboard.setOnAction(e -> App.get().send("GET_LEADERBOARD"));
-         // Logout
+        // Logout
         btnLogout.setOnAction(e -> {
             App.get().send("LOGOUT");
-//            App.get().disconnect();
+            App.get().stop(); // Đóng kết nối hiện tại
             try {
-                App.get().showLogin();   // quay về màn login
-            } catch (Exception ignored) {}
+                App.get().showLogin(); // quay về màn login - sẽ tự động kết nối lại
+            } catch (Exception ignored) {
+            }
         });
-        
-         // Challenge selected user
+
+        // Challenge selected user
         btnChallenge.setOnAction(e -> {
             String sel = lstOnline.getSelectionModel().getSelectedItem();
-            if (sel == null || sel.isBlank()) return;
+            if (sel == null || sel.isBlank())
+                return;
             String user = sel.split("\\(")[0].trim();
             App.get().send("CHALLENGE;" + user);
         });
-        
-         poller = new Timeline(
+
+        poller = new Timeline(
                 new KeyFrame(Duration.ZERO, e -> App.get().send("GET_ONLINE")),
-                new KeyFrame(Duration.seconds(3))
-        );
+                new KeyFrame(Duration.seconds(3)));
         poller.setCycleCount(Animation.INDEFINITE);
         // ===== Hiển thị chấm tròn trạng thái (online / busy / offline) =====
-// ===== Hiển thị chấm tròn trạng thái người chơi (idle / busy) =====
+        // ===== Hiển thị chấm tròn trạng thái người chơi (idle / busy) =====
         lstOnline.setCellFactory(lv -> new ListCell<String>() {
             private final Label name = new Label();
             private final Circle statusDot = new Circle(6);
@@ -93,7 +101,7 @@ public class LobbyController implements Initializable {
 
             {
                 container.setAlignment(Pos.CENTER_LEFT);
-                statusDot.setStroke(Color.WHITE);       // viền trắng giúp nổi rõ trên nền ảnh
+                statusDot.setStroke(Color.WHITE); // viền trắng giúp nổi rõ trên nền ảnh
                 statusDot.setStrokeWidth(1.2);
             }
 
@@ -107,11 +115,11 @@ public class LobbyController implements Initializable {
                     String lower = item.toLowerCase();
 
                     if (lower.contains("busy")) {
-                        statusDot.setFill(Color.web("#ef4444"));   // đỏ
+                        statusDot.setFill(Color.web("#ef4444")); // đỏ
                     } else if (lower.contains("idle")) {
-                        statusDot.setFill(Color.web("#22c55e"));   // xanh lá
+                        statusDot.setFill(Color.web("#22c55e")); // xanh lá
                     } else {
-                        statusDot.setFill(Color.GRAY);             // fallback
+                        statusDot.setFill(Color.GRAY); // fallback
                     }
 
                     name.setText(item.replace("(idle)", "")
@@ -124,48 +132,48 @@ public class LobbyController implements Initializable {
             }
         });
 
+    }
 
-        
-    }    
-        /** Cập nhật danh sách online từ chuỗi ONLINE_LIST. */
+    /** Cập nhật danh sách online từ chuỗi ONLINE_LIST. */
     public void updateOnline(String msg) {
         // format: ONLINE_LIST;name(state):score:wins;...
-    Platform.runLater(() -> {
-           // format: ONLINE_LIST;name(state):score:wins;...
-           ObservableList<String> items = lstOnline.getItems();
-           items.clear();
-           if (msg == null || msg.isBlank()) return;
+        Platform.runLater(() -> {
+            // format: ONLINE_LIST;name(state):score:wins;...
+            ObservableList<String> items = lstOnline.getItems();
+            items.clear();
+            if (msg == null || msg.isBlank())
+                return;
 
-           String[] parts = msg.split(";");
-           for (int i = 1; i < parts.length; i++) {
-               String p = parts[i].trim();
-               if (!p.isEmpty()) items.add(p);
-           }
-       });
+            String[] parts = msg.split(";");
+            for (int i = 1; i < parts.length; i++) {
+                String p = parts[i].trim();
+                if (!p.isEmpty())
+                    items.add(p);
+            }
+        });
     }
-    
-     /** Yêu cầu server gửi danh sách online. */
+
+    /** Yêu cầu server gửi danh sách online. */
     public void requestOnline() {
         App.get().send("GET_ONLINE");
     }
-    
-        /** Bắt đầu polling định kỳ danh sách online. */
+
+    /** Bắt đầu polling định kỳ danh sách online. */
     public void startPolling() {
         if (poller != null && poller.getStatus() != Animation.Status.RUNNING) {
             poller.play();
         }
     }
-        /** Dừng polling. */
+
+    /** Dừng polling. */
     public void stopPolling() {
-        if (poller != null) poller.stop();
+        if (poller != null)
+            poller.stop();
     }
 
     /** Hiển thị username hiện tại. */
     public void setCurrentUser(String username) {
         lblUser.setText(username);
     }
-    
-    
 
-    
 }

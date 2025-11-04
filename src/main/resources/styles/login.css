@@ -1,0 +1,94 @@
+/* com/mycompany/ui/styles/login.css */
+
+.mainFxmlClass {
+-fx-font-family: "iCiel Bambola";
+  -fx-background-color: linear-gradient(to bottom, #f7f9fc, #eef2f7);
+  -fx-padding: 24;
+}
+
+.label {
+  -fx-text-fill: #374151;
+  -fx-font-weight: 700;
+}
+
+.text-field, .password-field {
+  -fx-background-radius: 8;
+  -fx-border-radius: 8;
+  -fx-background-color: white;
+  -fx-border-color: #cbd5e1;
+  -fx-padding: 6 10 6 10;
+}
+
+.button {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: white;
+  -fx-font-weight: 600;
+  -fx-background-radius: 10;
+  -fx-padding: 6 14;
+}
+.button:hover { -fx-background-color: #1d4ed8; }
+/* ====== ROOT ====== */
+.anchor-pane, .stack-pane {
+  -fx-background-color: transparent;
+}
+
+/* ====== TITLE (Label "Login") ====== */
+/* ===== TONE KEM + XANH RÊU (match dialog) ===== */
+
+/* Tiêu đề mềm, có viền sáng nhẹ */
+.title {
+  -fx-font-size: 36px;
+  -fx-text-fill: #2f3a1d; /* xanh rêu đậm */
+  -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.85), 10, 0.25, 0, 1);
+}
+
+/* Thẻ nền cho khu login */
+.login-card {
+  -fx-background-color: linear-gradient(to bottom right, #FAF3E0, #E8E3D0);
+  -fx-background-radius: 12;
+  -fx-border-color: #38512F;
+  -fx-border-width: 1.2;
+  -fx-border-radius: 12;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 12, 0.2, 0, 3);
+}
+
+/* Nhãn “User name / Password” */
+.label {
+  -fx-text-fill: white;
+  -fx-font-weight: 700;
+  -fx-font-size: 16px;
+}
+
+/* Trường nhập: trắng ngà + viền xanh rêu */
+.text-field, .password-field {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 10;
+  -fx-border-color: rgba(56,81,47,0.45);
+  -fx-border-radius: 10;
+  -fx-padding: 8 12;
+  -fx-text-fill: #1f2a2e;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0.15, 0, 1);
+}
+.text-field:focused, .password-field:focused {
+  -fx-border-color: #38512F;
+  -fx-effect: dropshadow(gaussian, rgba(56,81,47,0.35), 10, 0.25, 0, 1);
+}
+.text-field .prompt-text, .password-field .prompt-text {
+  -fx-fill: rgba(0,0,0,0.45);
+}
+
+/* Nút xanh rêu như dialog */
+#btnLogin, #btnRegister {
+  -fx-background-color: #547d45;
+  -fx-text-fill: white;
+  -fx-background-radius: 12;
+  -fx-padding: 8 18;
+  -fx-font-weight: 700;
+  -fx-cursor: hand;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.25, 0, 2);
+}
+#btnLogin:hover, #btnRegister:hover   { -fx-background-color: #4A6F3C; }
+#btnLogin:pressed, #btnRegister:pressed { -fx-background-color: #2E4527; }
+
+/* Nhẹ nhàng: phóng to xíu khi hover cho “mượt” */
+#btnLogin:hover, #btnRegister:hover { -fx-scale-x: 1.04; -fx-scale-y: 1.04; }

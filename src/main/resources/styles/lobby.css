@@ -1,0 +1,146 @@
+/* ===================== ListView (FIX: trong suốt, tắt striping) ======= */
+/* Tắt mọi lớp nền bên trong ListView */
+.list-view,
+.list-view:focused,
+.list-view .virtual-flow,
+.list-view .clipped-container,
+.list-view .sheet,
+.list-view .viewport {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 12; /* giữ padding ngoài */
+}
+
+/* Tắt màu nền xen kẽ của Modena */
+.list-view {
+  -fx-control-inner-background: transparent;
+  -fx-control-inner-background-alt: transparent;
+}
+
+/* Cell mặc định: trong suốt hoàn toàn + chữ trắng để nổi trên ảnh */
+.list-cell,
+.list-cell:odd,
+.list-cell:even {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 12;
+  -fx-border-radius: 12;
+  -fx-text-fill: white;
+  -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.9) , 4 , 0.0 , 0 , 0 );
+  -fx-padding: 8 10;
+}
+
+/* Hover/Selected chỉ phủ mờ, vẫn thấy nền ảnh */
+.list-cell:filled:hover {
+    -fx-background-color: rgba(0,0,0,0.24);
+}
+.list-cell:filled:selected,
+.list-cell:filled:selected:focused,
+.list-cell:filled:selected:hover {
+  -fx-background-color: rgba(0,0,0,0.35);
+}
+
+/* Placeholder khi danh sách rỗng cũng trong suốt */
+.list-view .placeholder {
+  -fx-background-color: transparent;
+}
+.list-view .placeholder .label {
+  -fx-text-fill: white;
+}
+
+/* Scrollbar gọn gàng (giữ như cũ, nhưng track trong suốt) */
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+  -fx-background-color: rgba(0,0,0,0.25);
+  -fx-background-radius: 8;
+}
+.scroll-bar .track {
+  -fx-background-color: transparent;
+}
+/* ===== THEME OVER IMAGE: text & buttons readable on photo ===== */
+
+/* Chữ mặc định trắng + bóng nhẹ để nổi trên ảnh */
+#root, .label {
+  -fx-text-fill: white;
+  -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.85) , 6 , 0.0 , 0 , 0 );
+}
+
+/* Toolbar mờ tối để tăng tương phản nhưng vẫn thấy ảnh phía sau */
+.lobby-toolbar {
+  -fx-background-color: rgba(0,0,0,0.28);
+  -fx-background-insets: 0;
+  -fx-padding: 10 12;
+  -fx-spacing: 10;
+  -fx-border-width: 0;
+}
+
+/* “You:” hơi nhạt, username nổi bật như một chip */
+#userName {
+  -fx-text-fill: rgba(255,255,255,0.85);
+  -fx-font-weight: 600;
+}
+#lblUser {
+  -fx-text-fill: white;
+  -fx-font-weight: 800;
+  -fx-background-color: rgba(255,255,255,0.14);
+  -fx-padding: 2 8;
+  -fx-background-radius: 10;
+}
+
+/* ===== Buttons: pastel + readable ===== */
+.lobby-toolbar .button {
+  -fx-background-radius: 12;
+  -fx-padding: 7 14;
+  -fx-font-weight: 700;
+  -fx-cursor: hand;
+  -fx-text-fill: white;
+  -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.65) , 6 , 0.0 , 0 , 0 );
+  -fx-border-width: 0;
+}
+
+/* Primary (mặc định) – xanh bầu trời */
+.lobby-toolbar .button {
+  -fx-background-color: rgba(37,99,235,0.90); /* -theme-primary */
+}
+.lobby-toolbar .button:hover   { -fx-background-color: rgba(29,78,216,0.95); }  /* -theme-primary-2 */
+.lobby-toolbar .button:pressed { -fx-background-color: rgba(30,64,175,1.00); }  /* -theme-primary-3 */
+
+/* Ghost buttons (Refresh/Challenge/Leaderboard): dịu, hợp nền tranh */
+#btnRefresh, #btnChallenge, #btnLeaderboard {
+  -fx-background-color: rgba(255,255,255,0.14);
+  -fx-text-fill: white;
+  -fx-border-color: rgba(255,255,255,0.28);
+  -fx-border-radius: 12;
+  -fx-border-width: 1;
+}
+#btnRefresh:hover, #btnChallenge:hover, #btnLeaderboard:hover {
+  -fx-background-color: rgba(255,255,255,0.22);
+}
+#btnRefresh:pressed, #btnChallenge:pressed, #btnLeaderboard:pressed {
+  -fx-background-color: rgba(255,255,255,0.30);
+}
+
+/* Logout (đỏ san hô) – cảnh báo nhưng không gắt */
+#btnLogout {
+  -fx-background-color: rgba(239,68,68,0.92);  /* -theme-danger */
+  -fx-text-fill: white;
+}
+#btnLogout:hover   { -fx-background-color: rgba(220,38,38,0.98); } /* -theme-danger-2 */
+#btnLogout:pressed { -fx-background-color: rgba(185,28,28,1.00); } /* -theme-danger-3 */
+
+/* Focus ring rõ ràng trên nền ảnh */
+.lobby-toolbar .button:focused {
+  -fx-effect: dropshadow( gaussian , rgba(37,99,235,0.75) , 12 , 0.2 , 0 , 0 );
+}
+
+/* ===== ListView text luôn dễ đọc (khớp các rule đã thêm trước đó) ===== */
+.list-cell, .list-cell:odd, .list-cell:even {
+  -fx-text-fill: white;
+  -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.9) , 4 , 0.0 , 0 , 0 );
+}
+.list-view .placeholder .label { -fx-text-fill: rgba(255,255,255,0.9); }
+
+/* Scrollbar tinh tế trên ảnh */
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+  -fx-background-color: rgba(255,255,255,0.35);
+}

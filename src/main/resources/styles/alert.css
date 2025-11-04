@@ -1,0 +1,45 @@
+.dialog-pane.app-dialog {
+  -fx-background-color: white;
+  -fx-background-radius: 16;
+  -fx-border-color: rgba(0,0,0,0.12);
+  -fx-border-radius: 16;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 24, 0.2, 0, 4);
+  -fx-padding: 0;
+}
+.dialog-pane.app-dialog .header-panel {
+  -fx-background-color: rgba(37,99,235,0.10);
+  -fx-background-radius: 16 16 0 0;
+  -fx-padding: 12 16;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: rgba(0,0,0,0.06);
+}
+.dialog-pane.app-dialog .content { -fx-padding: 16; }
+.dialog-pane.app-dialog .content .label { -fx-text-fill: #111827; -fx-font-size: 13px; }
+
+.dialog-pane.app-dialog .button-bar {
+  -fx-background-color: rgba(0,0,0,0.02);
+  -fx-background-radius: 0 0 16 16;
+  -fx-padding: 10 12;
+  -fx-border-width: 1 0 0 0;
+  -fx-border-color: rgba(0,0,0,0.06);
+}
+.dialog-pane.app-dialog .button-bar .button {
+  -fx-background-radius: 10;
+  -fx-padding: 7 14;
+  -fx-font-weight: 700;
+  -fx-text-fill: white;
+  -fx-background-color: #2563eb;
+}
+.dialog-pane.app-dialog .button-bar .button:hover   { -fx-background-color: #1d4ed8; }
+.dialog-pane.app-dialog .button-bar .button:pressed { -fx-background-color: #1e40af; }
+
+.dialog-pane.app-dialog .button-bar .button:cancel {
+  -fx-background-color: rgba(0,0,0,0.06);
+  -fx-text-fill: #111827;
+}
+.dialog-pane.app-dialog .button-bar .button:cancel:hover { -fx-background-color: rgba(0,0,0,0.10); }
+
+.alert.information .dialog-pane.app-dialog .header-panel { -fx-background-color: rgba(37,99,235,0.10); }
+.alert.warning     .dialog-pane.app-dialog .header-panel { -fx-background-color: rgba(245,158,11,0.12); }
+.alert.error       .dialog-pane.app-dialog .header-panel { -fx-background-color: rgba(239,68,68,0.12); }
+.alert.confirmation .dialog-pane.app-dialog .header-panel { -fx-background-color: rgba(16,185,129,0.12); }

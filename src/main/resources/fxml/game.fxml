@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.client.GameController"
+            prefWidth="1000" prefHeight="640">
+    <stylesheets><URL value="@/styles/game.css"/></stylesheets>
+
+
+    <top>
+        <ToolBar>
+            <Label text="Timer:"/>
+            <Label fx:id="lblTimer" text="00:30"/>
+            <Separator/>
+            <Label fx:id="lblMyScore" text="Me: 0"/>
+            <Label fx:id="lblOppScore" text="Opp: 0"/>
+            <Separator/>
+            <Label text="Status:"/>
+            <Label fx:id="lblStatus" text="Wait both Ready"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnReady" text="Ready" onAction="#onReady"/>
+            <Button fx:id="btnLeave" text="Leave" onAction="#onLeave"/>
+        </ToolBar>
+    </top>
+
+    <!-- Khu kéo–thả trung tâm (canvas) -->
+    <center>
+        <AnchorPane fx:id="playArea"
+                    minWidth="250"  prefWidth="300"  maxWidth="400"
+                    minHeight="250" prefHeight="300" maxHeight="400"
+                    style="-fx-background-color: #FAFAFA; -fx-border-width: 1;">
+        </AnchorPane>
+    </center>
+
+    <!-- 3 bucket phía dưới -->
+    <bottom>
+        <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8;">
+  <children>
+    <StackPane fx:id="bucketThoc"
+               minWidth="120" prefWidth="120" maxWidth="120"
+               minHeight="120" prefHeight="120" maxHeight="120"
+               HBox.hgrow="NEVER">
+      <!-- label nếu cần -->
+    </StackPane>
+
+    <StackPane fx:id="bucketGao"
+               minWidth="120" prefWidth="120" maxWidth="120"
+               minHeight="120" prefHeight="120" maxHeight="120"
+               HBox.hgrow="NEVER"/>
+
+    <StackPane fx:id="bucketSan"
+               minWidth="120" prefWidth="120" maxWidth="120"
+               minHeight="120" prefHeight="120" maxHeight="120"
+               HBox.hgrow="NEVER"/>
+  </children>
+</HBox>
+
+    </bottom>
+</BorderPane>

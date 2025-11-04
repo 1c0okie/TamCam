@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import java.net.URL?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.client.LobbyController"
+           fx:id="root" prefWidth="600" prefHeight="600">
+  <stylesheets>
+    <URL value="@/styles/lobby.css"/>
+  </stylesheets>
+
+  <children>
+  <!-- 1) Ảnh nền -->
+  <ImageView fx:id="bg" preserveRatio="true" smooth="true" mouseTransparent="true">
+    <image>
+      <Image url="@/com/mycompany/client/lobby_1.png"/>
+    </image>
+  </ImageView>
+
+  <!-- 2) Scrim tối phủ trên ảnh để tăng tương phản chữ -->
+  <Pane fx:id="scrim" styleClass="bg-scrim" mouseTransparent="true"/>
+
+  <!-- 3) (Tùy chọn) Ảnh nền mờ cục bộ dưới panel danh sách -->
+  <ImageView fx:id="bgBlur" preserveRatio="true" smooth="true" mouseTransparent="true"/>
+
+  <!-- 4) UI chính -->
+  <BorderPane style="-fx-background-color: transparent;">
+    <top>
+      <ToolBar styleClass="lobby-toolbar">
+        <Label fx:id="userName" text="You:"/>
+        <Label fx:id="lblUser" style="-fx-font-weight: bold;"/>
+        <Separator/>
+        <Button fx:id="btnRefresh"     text="Refresh"/>
+        <Button fx:id="btnChallenge"   text="Challenge"/>
+        <Button fx:id="btnLeaderboard" text="Leaderboard"/>
+        <Button fx:id="btnLogout"      text="Logout"/>
+      </ToolBar>
+    </top>
+
+    <center>
+      <!-- Panel bo góc tối mờ ôm danh sách -->
+      <VBox spacing="8" styleClass="players-panel" fx:id="playersPanel">
+        <Label text="Người chơi online" styleClass="players-title"/>
+        <ListView fx:id="lstOnline" styleClass="players-list"/>
+      </VBox>
+    </center>
+  </BorderPane>
+</children>
+
+</StackPane>

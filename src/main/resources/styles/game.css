@@ -1,0 +1,122 @@
+/* ================= Base / Theme ================= */
+* {
+  -game-ink: white;
+  -game-shadow: rgba(0,0,0,0.9);
+
+  -game-primary: #2563eb;
+  -game-primary-2: #1d4ed8;
+  -game-primary-3: #1e40af;
+
+  -game-danger:  #ef4444;
+  -game-danger-2:#dc2626;
+  -game-danger-3:#b91c1c;
+}
+
+.border-pane, .tool-bar {
+  -fx-background-color: transparent;
+}
+
+.label {
+  -fx-text-fill: -game-ink;
+  -fx-effect: dropshadow(gaussian, -game-shadow, 6, 0, 0, 0);
+  -fx-font-family: "Segoe UI";
+  -fx-font-size: 13px;
+}
+
+/* ================= Toolbar ====================== */
+.tool-bar {
+  -fx-background-color: rgba(0,0,0,0.28);
+  -fx-padding: 8 12;
+  -fx-spacing: 10;
+  -fx-border-width: 0;
+}
+
+#lblTimer {
+  -fx-font-weight: 800;
+  -fx-padding: 2 10;
+  -fx-background-color: rgba(255,255,255,0.15);
+  -fx-background-radius: 10;
+}
+
+#lblMyScore, #lblOppScore { -fx-font-weight: 700; }
+
+#lblStatus {
+  -fx-padding: 2 10;
+  -fx-background-color: rgba(255,255,255,0.12);
+  -fx-background-radius: 10;
+  -fx-font-weight: 600;
+}
+
+/* ================= Buttons ====================== */
+.tool-bar .button {
+  -fx-background-radius: 12;
+  -fx-padding: 7 14;
+  -fx-font-weight: 700;
+  -fx-text-fill: white;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0, 0, 0);
+  -fx-border-width: 0;
+  -fx-cursor: hand;
+}
+
+#btnReady {
+  -fx-background-color: -game-primary;
+}
+#btnReady:hover   { -fx-background-color: -game-primary-2; }
+#btnReady:pressed { -fx-background-color: -game-primary-3; }
+
+#btnLeave {
+  -fx-background-color: -game-danger;
+}
+#btnLeave:hover   { -fx-background-color: -game-danger-2; }
+#btnLeave:pressed { -fx-background-color: -game-danger-3; }
+
+.tool-bar .button:focused {
+  -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.75), 12, 0.2, 0, 0);
+}
+
+/* ================= Play Area ==================== */
+/* Bỏ clip trong code để không cắt item khi kéo ra ngoài.
+   Dùng “glass” để thấy nền mà vẫn phân vùng rõ */
+#playArea {
+  -fx-background-color: rgba(255,255,255,0.10);
+  -fx-background-insets: 0;
+  -fx-background-radius: 200;
+  -fx-border-radius: 200;
+
+}
+
+/* ================= Buckets ====================== */
+#bucketThoc, #bucketGao, #bucketSan {
+  -fx-background-color: rgba(0,0,0,0.20);
+  -fx-background-radius: 60;
+  -fx-border-color: rgba(255,255,255,0.28);
+  -fx-border-radius: 60;
+  -fx-border-width: 1;
+  -fx-background-size: contain;
+  -fx-background-repeat: no-repeat;
+  -fx-background-position: center;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 12, 0.2, 0, 3);
+}
+#bucketThoc:hover, #bucketGao:hover, #bucketSan:hover {
+  -fx-background-color: rgba(255,255,255,0.14);
+  -fx-border-color: rgba(255,255,255,0.45);
+}
+
+/* Khi kéo qua (thêm/tắt styleClass “drag-over” trong code onDragOver/onDragExited) */
+.drag-over {
+  -fx-background-color: rgba(37,99,235,0.18);
+  -fx-border-color: rgba(37,99,235,0.55);
+  -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.55), 16, 0.2, 0, 0);
+}
+
+/* ================= Accessibility & Scrollbars ==== */
+.button:default { -fx-background-color: -game-primary; }
+.button:default:focused {
+  -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.75), 12, 0.2, 0, 0);
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+  -fx-background-color: rgba(255,255,255,0.35);
+  -fx-background-radius: 8;
+}
+.scroll-bar .track { -fx-background-color: transparent; }

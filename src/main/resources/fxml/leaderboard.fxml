@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.client.LeaderboardController"
+            prefWidth="520" prefHeight="420">
+ <stylesheets>
+    <URL value="@/styles/leaderboard.css"/>
+  </stylesheets>
+    <top>
+        <Label text="Leaderboard" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="10" right="10" bottom="6" left="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <TextArea fx:id="txtBoard"
+                  editable="false" wrapText="false"
+                  style="-fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 13px;">
+            <BorderPane.margin>
+                <Insets top="0" right="10" bottom="0" left="10"/>
+            </BorderPane.margin>
+        </TextArea>
+    </center>
+
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <children>
+                <Button text="Close" onAction="#onClose" defaultButton="true" cancelButton="true"/>
+            </children>
+            <padding>
+                <Insets top="8" right="10" bottom="10" left="10"/>
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>
